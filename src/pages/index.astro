@@ -6,6 +6,7 @@ import Header from '../components/Header.astro';
 import ItemProgramacao from '../components/ItemProgramacao.astro';
 import LogoConjunto from '../components/LogoConjunto.astro';
 import Painel from '../components/Painel.astro';
+import Patrocinio from '../components/Patrocinio.astro';
 import Seta from '../components/Seta.astro';
 import Titulo from '../components/Titulo.astro';
 import {
@@ -213,7 +214,7 @@ function numerosDoBloco(data: string, inicio: string, fim: string) {
     <Titulo rotulo="Palestras" id="pal-t">
       Quem vai falar
     </Titulo>
-    <div class="grid gap-6 md:grid-cols-2">
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {palestras.map((p) => (
         <Painel
           as="article"
@@ -252,6 +253,8 @@ function numerosDoBloco(data: string, inicio: string, fim: string) {
       </div>
       <p class="body-l text-ink-200">{evento.realizacao}</p>
       <LogoConjunto altura={64} class="mt-8" />
+      <p class="mt-12 rotulo text-lime-ink">Patrocínio</p>
+      <Patrocinio altura={48} class="mt-6" />
     </div>
   </section>
 
