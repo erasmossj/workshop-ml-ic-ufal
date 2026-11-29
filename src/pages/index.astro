@@ -41,7 +41,7 @@ function numerosDoBloco(data: string, inicio: string, fim: string) {
   <div class="grid border-b border-line-100 lg:grid-cols-[1fr_26.25rem]">
     <!-- O fundo acompanha a altura da coluna do formulário; o conteúdo fica fixo na rolagem. -->
     <div class="border-line-100 bg-bg-100 lg:border-r">
-      <div class="flex flex-col justify-between gap-16 px-4 py-8 md:px-16 lg:sticky lg:top-0 lg:h-dvh lg:min-h-[45rem]">
+      <div class="flex flex-col justify-between gap-16 px-4 pt-8 pb-14 md:px-16 lg:sticky lg:top-0 lg:h-dvh lg:min-h-[45rem]">
         <Header embutido />
 
         <section aria-labelledby="titulo-evento" class="flex flex-col items-start">
@@ -83,7 +83,10 @@ function numerosDoBloco(data: string, inicio: string, fim: string) {
               </li>
             ))}
           </ul>
-          <LogoConjunto altura={44} />
+          <div class="flex flex-wrap items-center gap-8">
+            <LogoConjunto altura={44} />
+            <Patrocinio altura={44} />
+          </div>
         </div>
       </div>
     </div>
