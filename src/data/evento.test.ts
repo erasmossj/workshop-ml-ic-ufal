@@ -191,6 +191,12 @@ describe('patrocínio', () => {
     const svg = readFileSync(`public${patrocinio[0].logo}`, 'utf8');
     expect(svg).not.toMatch(/<image|#6B6B6B/i);
   });
+
+  it('logo do EASY na mesma grade de 115 do logo conjunto, para alinhar lado a lado', () => {
+    const { largura, altura, logo } = patrocinio[0];
+    expect(altura).toBe(115);
+    expect(readFileSync(`public${logo}`, 'utf8')).toContain(`viewBox="0 0 ${largura} ${altura}"`);
+  });
 });
 
 describe('logo conjunto', () => {

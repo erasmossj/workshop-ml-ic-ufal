@@ -159,8 +159,9 @@ export const patrocinio = [
     sigla: 'EASY',
     nome: 'Centro de Pesquisa em Engenharia e Sistemas',
     logo: '/marca/patrocinio-easy-branco.svg',
-    largura: 225,
-    altura: 83,
+    /** Grade do logo conjunto (115 de altura): usar a mesma altura em px que ele para alinhar. */
+    largura: 211,
+    altura: 115,
   },
 ] as const;
 
