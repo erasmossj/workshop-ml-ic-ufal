@@ -1,0 +1,31 @@
+---
+/**
+ * Logos dos patrocinadores (`patrocinio` em src/data/evento.ts). Ficam separados do logo conjunto,
+ * que é só da realização, e não são recoloridos.
+ */
+import { patrocinio } from '../data/evento';
+
+interface Props {
+  /** Altura de cada logo em px. */
+  altura?: number;
+  class?: string;
+}
+
+const { altura = 44, class: classe } = Astro.props;
+---
+
+<ul class:list={['flex flex-wrap items-center gap-8', classe]} aria-label="Patrocínio">
+  {patrocinio.map((p) => (
+    <li>
+      <img
+        src={p.logo}
+        width={Math.round((p.largura / p.altura) * altura)}
+        height={altura}
+        alt={`${p.sigla} — ${p.nome}`}
+        class="h-auto max-w-full"
+        decoding="async"
+        loading="lazy"
+      />
+    </li>
+  ))}
+</ul>

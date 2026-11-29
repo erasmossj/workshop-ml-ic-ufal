@@ -75,6 +75,19 @@ a partir do SVG e copiado para `public/marca/` e `supabase/functions/_shared/mar
 `LogoConjunto.astro` e no `<img>` do e-mail. Com o novo logo da CS, a pendência do "R" de "COMPUTER"
 encostando na borda deixou de existir.
 
+### CS Nordeste em vetor e patrocínio do EASY (28/11/2026)
+
+No Figma, o logo da CS Northeast Brazil Chapter é só PNG (o preto, 324 × 182, ficava borrado). Para o
+site, o PNG branco de 1920 × 1080 foi vetorizado com potrace (supersampling 2×; diferença de ~0,5% dos
+pixels do logo, só nas bordas) e entrou como `<path id="CS Nordeste">` nos dois SVGs do logo conjunto,
+no lugar da imagem, com a mesma posição do pattern do export. O PNG preto 2× foi renderizado de novo. O
+símbolo do IEEE continua sendo o PNG do Figma (287 × 84).
+
+O EASY (Centro de Pesquisa em Engenharia e Sistemas) é patrocinador: logo vetorial do Figma
+(Marca › "Logo Easy · … (branco)") em `public/marca/patrocinio-easy-branco.svg`, sem o fundo cinza do
+export. Fica **fora** do logo conjunto (que é da realização), no bloco "Patrocínio" da home e no rodapé
+(`Patrocinio.astro`, dados em `patrocinio` de `src/data/evento.ts`).
+
 ## Histórico — protótipos (16/10/2026)
 
 Arquivo: [WML — Protótipos](https://www.figma.com/design/rmT8Cf1Z1UG3ATgNBtTGqa) com as direções A–E. A direção D ("Gradiente moderno") foi usada no MVP até a identidade final (ADR-006).
