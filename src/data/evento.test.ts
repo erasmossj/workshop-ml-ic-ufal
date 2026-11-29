@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   apresentacoes,
@@ -8,6 +9,7 @@ import {
   janela,
   minicurso,
   palestras,
+  patrocinio,
   trabalhos,
 } from './evento';
 
@@ -42,10 +44,22 @@ describe('programação', () => {
     }
   });
 
+  it('manhã do Dia 1 conforme a atualização da organização (28/11)', () => {
+    expect(dias[0].atividades.map((a) => `${a.inicio}-${a.fim} ${a.titulo}`)).toEqual([
+      '08:00-08:45 Credenciamento',
+      '08:45-09:30 Abertura formal',
+      '09:30-11:30 Palestra de abertura — Inteligência Artificial além do alarde! Entre o apocalipse e a salvação! · Prof. George Darmiton',
+      '11:30-12:30 Apresentação EASY: Pesquisa Desenvolvimento e Informação · Prof. Márcio Ribeiro',
+      '12:30-13:30 Almoço',
+      '13:30-17:10 Minicurso — Dia 1: Fundamentos',
+    ]);
+  });
+
   it('nomeia os palestrantes confirmados', () => {
     const titulos = dias.flatMap((d) => d.atividades.filter((a) => a.tipo === 'palestra'));
     expect(titulos.map((a) => a.titulo)).toEqual([
       'Palestra de abertura — Inteligência Artificial além do alarde! Entre o apocalipse e a salvação! · Prof. George Darmiton',
+      'Apresentação EASY: Pesquisa Desenvolvimento e Informação · Prof. Márcio Ribeiro',
       'Palestra — Além do Algoritmo: o papel da Engenharia de Dados no pré-processamento de modelos de Machine Learning · Hugo Souza',
     ]);
   });
@@ -147,11 +161,45 @@ describe('palestras', () => {
     });
   });
 
+  it('apresentação do EASY com o Prof. Márcio Ribeiro no Dia 1', () => {
+    expect(palestras[1]).toMatchObject({
+      rotulo: 'Apresentação EASY',
+      dia: 'Qua · 02/12',
+      inicio: '11:30',
+      titulo: 'Pesquisa Desenvolvimento e Informação',
+      quem: 'Prof. Márcio Ribeiro',
+    });
+  });
+
   it('casam com as palestras da programação', () => {
     const daProgramacao = dias.flatMap((d) =>
       d.atividades.filter((a) => a.tipo === 'palestra').map((a) => `${d.semana} ${a.inicio}`),
     );
     expect(palestras.map((p) => `${p.dia} ${p.inicio}`)).toEqual(daProgramacao);
+  });
+});
+
+describe('patrocínio', () => {
+  it('EASY é patrocinador, fora do logo conjunto da realização', () => {
+    expect(patrocinio.map((p) => p.sigla)).toEqual(['EASY']);
+    expect(patrocinio[0].nome).toBe('Centro de Pesquisa em Engenharia e Sistemas');
+    expect(patrocinio[0].logo).toBe('/marca/patrocinio-easy-branco.svg');
+    expect(evento.realizacao).not.toMatch(/EASY/);
+  });
+
+  it('logo do EASY é vetor puro, sem o fundo cinza do export do Figma', () => {
+    const svg = readFileSync(`public${patrocinio[0].logo}`, 'utf8');
+    expect(svg).not.toMatch(/<image|#6B6B6B/i);
+  });
+});
+
+describe('logo conjunto', () => {
+  it('CS Nordeste em vetor: SVGs sem imagem embutida dessa marca', () => {
+    for (const tom of ['branco', 'preto']) {
+      const svg = readFileSync(`public/marca/logo-conjunto-${tom}.svg`, 'utf8');
+      expect(svg).toContain('id="CS Nordeste"');
+      expect(svg).not.toMatch(/CS_Nordeste|data-name="image\.png"/);
+    }
   });
 });
 

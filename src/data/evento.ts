@@ -56,16 +56,23 @@ export const dias: { rotulo: string; data: string; semana: string; atividades: A
     data: '2026-12-02',
     semana: 'Qua · 02/12',
     atividades: [
-      { inicio: '08:00', fim: '09:00', titulo: 'Credenciamento', tipo: 'pausa' },
-      { inicio: '09:00', fim: '10:00', titulo: 'Abertura formal', tipo: 'cerimonia' },
+      // Manhã atualizada pela organização em 28/11 (WML-75); a tarde não mudou.
+      { inicio: '08:00', fim: '08:45', titulo: 'Credenciamento', tipo: 'pausa' },
+      { inicio: '08:45', fim: '09:30', titulo: 'Abertura formal', tipo: 'cerimonia' },
       {
-        inicio: '10:00',
-        fim: '12:00',
+        inicio: '09:30',
+        fim: '11:30',
         titulo:
           'Palestra de abertura — Inteligência Artificial além do alarde! Entre o apocalipse e a salvação! · Prof. George Darmiton',
         tipo: 'palestra',
       },
-      { inicio: '12:00', fim: '13:30', titulo: 'Almoço', tipo: 'pausa' },
+      {
+        inicio: '11:30',
+        fim: '12:30',
+        titulo: 'Apresentação EASY: Pesquisa Desenvolvimento e Informação · Prof. Márcio Ribeiro',
+        tipo: 'palestra',
+      },
+      { inicio: '12:30', fim: '13:30', titulo: 'Almoço', tipo: 'pausa' },
       {
         inicio: '13:30',
         fim: '17:10',
@@ -122,9 +129,16 @@ export const palestras = [
   {
     rotulo: 'Palestra de abertura',
     dia: 'Qua · 02/12',
-    inicio: '10:00',
+    inicio: '09:30',
     titulo: 'Inteligência Artificial além do alarde! Entre o apocalipse e a salvação!',
     quem: 'Prof. George Darmiton',
+  },
+  {
+    rotulo: 'Apresentação EASY',
+    dia: 'Qua · 02/12',
+    inicio: '11:30',
+    titulo: 'Pesquisa Desenvolvimento e Informação',
+    quem: 'Prof. Márcio Ribeiro',
   },
   {
     rotulo: 'Palestra',
@@ -133,6 +147,20 @@ export const palestras = [
     titulo:
       'Além do Algoritmo: o papel da Engenharia de Dados no pré-processamento de modelos de Machine Learning',
     quem: 'Hugo Souza',
+  },
+] as const;
+
+/**
+ * Patrocínio (Figma: Marca › "Logo Easy · Centro de Pesquisa em Engenharia e Sistemas"). Fica
+ * fora do logo conjunto, que é só da realização. Logos em vetor, brancos (site em modo Dark).
+ */
+export const patrocinio = [
+  {
+    sigla: 'EASY',
+    nome: 'Centro de Pesquisa em Engenharia e Sistemas',
+    logo: '/marca/patrocinio-easy-branco.svg',
+    largura: 225,
+    altura: 83,
   },
 ] as const;
 
