@@ -190,8 +190,8 @@ export const apresentacoes: {
     inicio: '08:30',
     fim: '09:00',
     titulo:
-      'Análise da Performance de Classificadores Binários em Datasets Desbalanceados Usando Diferentes Técnicas de Normalização',
-    quem: 'Nicolas Yan Bittencourt Santana Pereira',
+      'Uma Abordagem Multi-Step Heurística com Combinação Ponderada de Modelos para Previsão do Número de Alunos',
+    quem: 'Elmo Araujo Filho',
   },
   {
     data: '2026-12-03',
@@ -244,8 +244,8 @@ export const apresentacoes: {
     inicio: '08:30',
     fim: '09:00',
     titulo:
-      'Uma Abordagem Multi-Step Heurística com Combinação Ponderada de Modelos para Previsão do Número de Alunos',
-    quem: 'Elmo Araujo Filho',
+      'Análise da Performance de Classificadores Binários em Datasets Desbalanceados Usando Diferentes Técnicas de Normalização',
+    quem: 'Nicolas Yan Bittencourt Santana Pereira',
   },
   {
     data: '2026-12-04',
